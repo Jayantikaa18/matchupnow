@@ -25,7 +25,7 @@ The app can be deployed on [Railway](https://railway.com/) with a hosted MySQL d
 2. Create a new Railway project and add a MySQL service.
 3. Add this GitHub repository as the web service.
 4. On the web service, set `DATABASE_URL` to a reference to the MySQL service's `MYSQL_URL` variable (for example, `${{MySQL.MYSQL_URL}}`; replace `MySQL` with the actual service name).
-5. Railway's private MySQL connection does not require SSL, so leave `MYSQL_SSL` unset or set it to `false`. Set it to `true` only for a provider that requires SSL.
+5. Set `MYSQL_SSL=true` for Railway MySQL so the connection uses TLS for secure authentication. For another database provider, enable it when the provider requires SSL.
 6. Deploy. Railway uses `railway.json` and initializes the schema before starting the app.
 7. Use the public HTTPS URL Railway assigns to the web service as your resume link.
 
