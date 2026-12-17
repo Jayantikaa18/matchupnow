@@ -45,13 +45,28 @@ function createDatabasePool(env = process.env) {
   if (!Number.isInteger(connectionLimit) || connectionLimit < 1 || connectionLimit > 100) {
     throw new Error("MYSQL_CONNECTION_LIMIT must be an integer between 1 and 100");
   }
+  const sslVerificationSetting = env.MYSQL_SSL_REJECT_UNAUTHORIZED;
+  if (sslVerificationSetting && !["true", "false"].includes(sslVerificationSetting)) {
+    throw new Error("MYSQL_SSL_REJECT_UNAUTHORIZED must be true or false");
+  }
+  const skipSslVerification = sslVerificationSetting === "false";
+  if (skipSslVerification && env.MYSQL_SSL !== "true") {
+    throw new Error("MYSQL_SSL must be true when MYSQL_SSL_REJECT_UNAUTHORIZED is false");
+  }
+  if (skipSslVerification && !config.host.toLowerCase().endsWith(".railway.internal")) {
+    throw new Error("MYSQL_SSL_REJECT_UNAUTHORIZED=false is only allowed for Railway private MySQL hosts");
+  }
   config.waitForConnections = true;
   config.connectionLimit = connectionLimit;
   config.queueLimit = 0;
   if (env.MYSQL_SSL === "true") {
+    const rejectUnauthorized = !skipSslVerification;
     config.ssl = env.MYSQL_SSL_CA
-      ? { ca: fs.readFileSync(env.MYSQL_SSL_CA, "utf8"), rejectUnauthorized: true }
-      : { rejectUnauthorized: true };
+      ? { ca: fs.readFileSync(env.MYSQL_SSL_CA, "utf8"), rejectUnauthorized }
+      : { rejectUnauthorized };
+    if (skipSslVerification) {
+      console.warn("TLS certificate verification is disabled for a Railway private MySQL connection");
+    }
   } else if (["localhost", "127.0.0.1", "::1"].includes(config.host.toLowerCase().replace(/^\[|\]$/g, ""))) {
     config.allowPublicKeyRetrieval = true;
   }
