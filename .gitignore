@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.env
+*.env.*
+!*.env.example
+npm-debug.log*
+public/uploads/*
+public/pics/aadhaar*
+public/pics/adhaar*
+public/pics/adhar*
+public/pics/a210*
+public/pics/me*.jpg
+public/pics/me*.html
+public/pics/me*_files/
+public/pics/reeval-print.htm

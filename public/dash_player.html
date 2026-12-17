@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="kuchModule" ng-controller="kuchController">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AngularJS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+    <style>
+        body {
+            background: #e9eff5;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .container {
+            margin-top: 60px;
+            margin-bottom: 60px;
+            padding: 40px 20px;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+            background: linear-gradient(to top left, #fefefe, #f0f4f8);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 300px;
+          
+        }
+
+        .card-body {
+            padding: 45px;
+            text-align: center;
+            background: #f5faff;
+        }
+
+
+        .card-body h5 {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            border-radius: 30px;
+            padding: 8px 20px;
+            background-color: #1d87e4;
+            border: none;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #125ea9;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #1870ed, #40b3ff);
+            color: white;
+        }
+
+        .navbar .navbar-brand img {
+            border-radius: 8px;
+        }
+
+
+        .modal-content {
+            border-radius: 15px;
+        }
+
+        .modal-body input {
+            border-radius: 10px;
+        }
+
+        #welcome {
+            font-weight: bold;
+            color: #fff;
+        }
+    </style>
+
+    <script>
+        var mymodule = angular.module("kuchModule", []);
+        mymodule.controller("kuchController", function ($scope, $http) {
+            $scope.txtEmail;
+            $scope.txtOldPwd;
+            $scope.txtNewPwd;
+
+            $scope.doChangePassword = function () {
+                var url = "/do-change-password?email=" + $scope.txtEmail + "&oldpwd=" + $scope.txtOldPwd + "&newpwd=" + $scope.txtNewPwd;
+                $http.get(url).then(allGoodFx, someBadFx);
+                function allGoodFx(response) {
+                    alert(response.data);
+                }
+                function someBadFx(response) {
+                    alert(JSON.stringify(response.data));
+                }
+            }
+        });
+
+        function doLogout() {
+            localStorage.getItem("activeUser")
+            location.href = "/index.html";
+        }
+    </script>
+    <script>
+        function showUser() {
+            let activeUser = localStorage.getItem("activeUser");
+            document.getElementById("welcome").innerHTML = activeUser;
+        }
+    </script>
+</head>
+
+<body onload="showUser();">
+
+
+
+    <nav class="navbar bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand ">
+                <img src="pics/logo2.jpg" alt="Logo" width="80" height="35"
+                    class="rounded d-inline-block align-text-top">
+                    <span>MatchUpNow</span>
+            </a>
+        
+            <div class="  bg-primary">Welcome :<span id="welcome">*</span> </div>
+
+        </div>
+    </nav>
+
+
+    </div>
+    <div class="container my-5 py-4 bg-white rounded shadow overflow-auto">
+        <div class="d-flex flex-wrap justify-content-center gap-4">
+            
+
+            <!-- Card 1 -->
+            <div class="card p-2" style="min-width: 250px; max-width: 300px; height:350px;">
+                <img src="pics/pp.png" class="card-img-top" style="height: 200px; object-fit: cover;"
+                    alt="Profile">
+                <div class="card-body text-center">
+                    <a href="/profile_player.html" target="_blank">
+                        <button class="btn btn-primary btn-lg">Profile</button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card p-2" style="min-width: 250px; max-width: 300px; height:350px;">
+                <img src="pics/mmglass.jpg" class="card-img-top" style="height: 200px; object-fit: cover;"
+                    alt="Explore">
+                <div class="card-body text-center">
+                    <a href="/tournamentfinder.html" target="_blank">
+                        <button class="btn btn-primary btn-lg">Explore Events</button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card p-2" style="min-width: 250px; max-width: 300px; height:350px;">
+                <img src="pics/settingfinal.jpg" class="card-img-top" style="height: 200px; object-fit: cover;"
+                    alt="Settings">
+                <div class="card-body text-center">
+                    <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#staticChange">
+                        Settings
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card p-2" style="min-width: 250px; max-width: 300px; height:350px;">
+                <img src="pics/lg2.png" class="card-img-top" style="height: 200px; object-fit: cover;"
+                    alt="Logout">
+                <div class="card-body text-center">
+                    <button class="btn btn-primary btn-lg" onclick="doLogout();">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal fade" id="staticChange" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">Change Password</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form ng-submit="doChangePassword()">
+                        <div class="mb-3">
+                            <label for="txtEmail" class="form-label">Email ID</label>
+                            <input type="email" class="form-control border-danger" ng-model="txtEmail" required
+                                id="txtemail6">
+                        </div>
+                        <div class="mb-3">
+                            <label for="txtOldPwd" class="form-label">Old Password</label>
+                            <input type="password" class="form-control border-danger" ng-model="txtOldPwd" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="txtNewPwd" class="form-label">New Password</label>
+                            <input type="password" class="form-control border-danger" ng-model="txtNewPwd" required>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-danger">Change</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Understood</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

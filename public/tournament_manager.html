@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="kuchModule" ng-controller="kuchController" ng-init="doFetchAll();">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Events</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous">
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+
+    <!-- AngularJS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            background-color: #0d6efd;
+        }
+
+        .navbar .navbar-brand,
+        .navbar .nav-link,
+        .navbar span {
+            color: white !important;
+            font-weight: 500;
+        }
+
+        .container-box {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        table th,
+        table td {
+            vertical-align: middle;
+            text-align: center;
+        }
+
+        .btn-sm {
+            margin-left: 10px;
+        }
+    </style>
+
+    <script>
+        var mymodule = angular.module("kuchModule", []);
+
+        mymodule.controller("kuchController", function ($scope, $http) {
+            $scope.jsonArray = [];
+
+            $scope.doFetchAll = function () {
+                var url = "/do-fetch-all-users?emailidKuch=" + localStorage.getItem("activeUser");
+                $http.get(url).then(function (response) {
+                    $scope.jsonArray = response.data;
+                }, function (response) {
+                    alert(JSON.stringify(response.data));
+                });
+            };
+
+            $scope.doDelete = function (rid) {
+                var url = "/delete-one?ridKuch=" + rid;
+                $http.get(url).then(function (response) {
+                    alert(response.data);
+                    $scope.doFetchAll();
+                }, function (response) {
+                    alert(JSON.stringify(response.data));
+                });
+            };
+        });
+
+         function showUser() {
+            const activeUser = localStorage.getItem("activeUser");
+            
+            document.getElementById("txtemail6").value = activeUser;
+            document.getElementById("welcome").innerText = activeUser || "Guest";
+        }
+
+    </script>
+
+
+</head>
+
+<bod onload="showUser();">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="#">
+                <img src="pics/logo2.jpg" alt="Logo" width="80" height="35" class="rounded">
+                <span>MatchUpNow</span>
+            </a>
+            <div class="text-white ms-auto me-4">
+                Welcome: <span id="welcome" class="fw-bold"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container-box">
+        <h3 class="text-center mb-4">Manage Events</h3>
+
+       
+        <!-- FORM 
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-6">
+                <input type="text" ng-model="txtEmail" class="form-control" placeholder="Enter your Email Id" id="txtemail6">
+            </div>
+            <div class="col-md-2">
+                <button type="button" class="btn btn-primary w-100" ng-click="doFetchAll()">Fetch</button>
+            </div>
+        </div>
+
+        -->
+
+        <!-- TABLE -->
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered table-hover align-middle">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Sr.No</th>
+                        <th>Event</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Address</th>
+                        <th>City</th>
+                        <th>Sports</th>
+                        <th>Fee</th>
+                        <th>Prize</th>
+                        <th>Contact</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="obj in jsonArray">
+                        <td>{{$index + 1}}</td>
+                        <td>{{obj.event}}</td>
+                        <td>{{obj.doe}}</td>
+                        <td>{{obj.toe}}</td>
+                        <td>{{obj.adress}}</td>
+                        <td>{{obj.city}}</td>
+                        <td>{{obj.sports}}</td>
+                        <td>{{obj.fee}}</td>
+                        <td>{{obj.prize}}</td>
+                        <td>{{obj.contact}}</td>
+                        <td>
+                            <button class="btn btn-danger btn-sm" ng-click="doDelete(obj.rid)">Remove</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+
+</html>

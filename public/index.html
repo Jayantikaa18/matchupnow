@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+
+
+    <style>
+        .form-control.is-valid {
+            border-color: #198754;
+        }
+
+        .form-control.is-invalid {
+            border-color: #dc3545;
+        }
+
+        .valid-feedback,
+        .invalid-feedback {
+            display: block;
+        }
+    </style>
+
+    <style>
+        body {
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        .navbar {
+            background-color: #6c757d;
+        }
+
+        .navbar a {
+            color: white;
+        }
+
+        .navbar a:hover {
+            color: #f8f9fa;
+        }
+
+        .section-heading {
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .section-img {
+            width: 100%;
+            height: 300px;
+
+        }
+
+        .service-box {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            text-align: center;
+            background-color: #fff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .service-box:hover {
+            transform: translateY(-10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+
+        .service-box img {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 15px;
+        }
+
+        .footer {
+            background-color: #6c757d;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .footer a {
+            color: white;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .reach-box {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .reach-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+        .card-img-top {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    margin: 0 auto;
+    margin-top: 20px;
+    border-radius: 50%;
+}
+
+    </style>
+
+
+    <script>
+        $(document).ready(function () {
+            // Smooth scrolling for navbar links
+            $('a.nav-link').on('click', function (e) {
+                if (this.hash !== "") {
+                    e.preventDefault();
+                    $('html, body').animate({
+                        scrollTop: $(this.hash).offset().top
+                    }, 800);
+                }
+            });
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            function validateEmail(email) {
+                const regex = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/;
+                return regex.test(email);
+            }
+
+            function validatePassword(password) {
+                const regex = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[a-zA-Z]).{8,}$/;
+                return regex.test(password);
+            }
+
+            $("#txtEmail").on("keyup blur", function () {
+                const email = $(this).val();
+                if (email === "") {
+                    $(this).removeClass("is-valid").addClass("is-invalid");
+                    $("#errMsgE").text("Email is required").addClass("invalid-feedback").removeClass("valid-feedback");
+                } else if (!validateEmail(email)) {
+                    $(this).removeClass("is-valid").addClass("is-invalid");
+                    $("#errMsgE").text("Invalid Email format").addClass("invalid-feedback").removeClass("valid-feedback");
+                } else {
+                    $(this).removeClass("is-invalid").addClass("is-valid");
+                    $("#errMsgE").text("Looks good!").addClass("valid-feedback").removeClass("invalid-feedback");
+                }
+            });
+
+            $("#txtPwd").on("keyup blur", function () {
+                const pwd = $(this).val();
+                if (!validatePassword(pwd)) {
+                    $(this).removeClass("is-valid").addClass("is-invalid");
+                    $("#lblPwd").text("Password must contain uppercase, lowercase, digit and min 8 characters.")
+                        .addClass("invalid-feedback").removeClass("valid-feedback");
+                } else {
+                    $(this).removeClass("is-invalid").addClass("is-valid");
+                    $("#lblPwd").text("Password is strong.").addClass("valid-feedback").removeClass("invalid-feedback");
+                }
+            });
+
+            $("#eye").click(function () {
+                const input = $("#txtPwd");
+                const type = input.attr("type") === "password" ? "text" : "password";
+                input.attr("type", type);
+                $(this).toggleClass("fa-eye fa-eye-slash");
+            });
+
+            $("#eye2").click(function () {
+                const input = $("#txtPwd2");
+                const type = input.attr("type") === "password" ? "text" : "password";
+                input.attr("type", type);
+                $(this).toggleClass("fa-eye fa-eye-slash");
+            });
+
+
+            $("#txtEmail2").on("keyup blur", function () {
+                const email = $(this).val();
+                if (email === "") {
+                    $(this).removeClass("is-valid").addClass("is-invalid");
+                    $("#errMsgE2").text("Email is required").addClass("invalid-feedback").removeClass("valid-feedback");
+                } else if (!validateEmail(email)) {
+                    $(this).removeClass("is-valid").addClass("is-invalid");
+                    $("#errMsgE2").text("Invalid email format").addClass("invalid-feedback").removeClass("valid-feedback");
+                } else {
+                    $(this).removeClass("is-invalid").addClass("is-valid");
+                    $("#errMsgE2").text("Looks good!").addClass("valid-feedback").removeClass("invalid-feedback");
+                }
+            });
+            $("#txtPwd2").on("keyup blur", function () {
+                const pwd = $(this).val();
+                if (!validatePassword(pwd)) {
+                    $(this).removeClass("is-valid").addClass("is-invalid");
+                    $("#lblPwd2").text("Password must contain uppercase, lowercase, digit and be at least 8 characters.")
+                        .addClass("invalid-feedback").removeClass("valid-feedback");
+                } else {
+                    $(this).removeClass("is-invalid").addClass("is-valid");
+                    $("#lblPwd2").text("Password is strong.").addClass("valid-feedback").removeClass("invalid-feedback");
+                }
+            });
+
+
+        });
+    </script>
+
+    <script>
+
+        $(document).ready(function () {
+            $("#btnModalSignup").click(function () {
+                let obj =
+                {
+                    type: "post",
+                    url: "/signup",
+                    data: {
+                        txtEmail: $("#txtEmail").val(),
+                        txtPwd: $("#txtPwd").val(),
+                        comboUser: $("#comboUser").val()
+                    }
+                };
+
+                $.ajax(obj)
+                    .then(function (resp) {
+                        alert(resp);
+                    })
+                    .fail(function (err) {
+                        alert("Error: " + (err.responseText || err.message));
+                    });
+            });
+
+            $("#btnL").click(function () {
+
+                let Email2 = $("#txtEmail2").val();
+                let Password2 = $("#txtPwd2").val();
+
+                let obj = {
+                    type: "post",
+                    url: "/login",
+                    data: {
+                        Email: Email2,
+                        Password: Password2,
+                    }
+                };
+
+                $.ajax(obj).then(
+                    function (response) {
+                        if (response == "Blocked") {
+                            alert("Sorry!! Your ID is Blocked");
+                        } else if (response == "Invalid") {
+                            alert("Invalid email ID or Password");
+                        } else if (response == "Player") {
+                            localStorage.setItem("activeUser", Email2);
+                            location.href = "dash_player.html";
+                        } else if (response == "Organizer") {
+                            localStorage.setItem("activeUser", Email2);
+                            location.href = "OrgDash.html";
+                        } else if (response == "Admin") {
+                            localStorage.setItem("activeUser", Email2);
+                            location.href = "dash_Admin.html";
+                        }
+                    },
+                    function (error) {
+                        alert("Error occurred while logging in. Try again.");
+                        console.log(error);
+                    }
+                );
+            });
+        });
+    </script>
+
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark px-3">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <img src="pics/logo2.jpg" alt="Logo" width="40" height="40">
+                <span>MatchUpNow</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+                <ul class="navbar-nav ms-5">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Our Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#developers">Meet the Developers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#reach">Reach Us</a>
+                    </li>
+                </ul>
+                <div>
+                    <button class="btn btn-dark me-2" data-bs-toggle="modal"
+                        data-bs-target="#staticBackdrop">Signup</button>
+                    <button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#staticLogin">Login</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Home Section -->
+    <section id="home">
+        <img src="pics/mainbanner.jpg" alt="Hero Image" class="section-img">
+    </section>
+
+    <!-- Our Services Section -->
+    <section id="services">
+        <h2 class="section-heading">Our Services</h2>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="service-box">
+                        <img src="pics/trophy.webp" alt="Tournament Listings">
+                        <h5>Tournament Listings</h5>
+                        <p>Browse and join a variety of sports tournaments across cities.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="service-box">
+                        <img src="pics/management.png" alt="Player Management">
+                        <h5>Player Management</h5>
+                        <p>Register, manage your profile, and track your tournament participation.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="service-box">
+                        <img src="pics/calendar2.png" alt="Event Scheduling">
+                        <h5>Event Scheduling</h5>
+                        <p>Organizers can post and manage events with ease and flexibility.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="service-box">
+                        <img src="pics/medal.png" alt="Results & Awards">
+                        <h5>Results & Awards</h5>
+                        <p>View results, awards, and highlights of completed tournaments.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet the Developers Section -->
+    <section id="developers">
+        <h2 class="section-heading">Meet the Developers</h2>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <img src="pics/rkb2.jpg" class="card-img-top" alt="Rajesh K. Bansal">
+                        <div class="card-body">
+                            <h5 class="card-title">Rajesh Kumar Bansal</h5>
+                            <p class="card-text">Project Mentor | 25 Years Experience | Real Java Book Author</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <img src="pics/me9.jpg" class="card-img-top" alt="Jayantika Gupta">
+                        <div class="card-body">
+                            <h5 class="card-title">Jayantika Gupta</h5>
+                            <p class="card-text">Full Stack Developer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Reach Us Section -->
+<section id="reach">
+    <h2 class="section-heading">Reach Us</h2>
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="p-4 shadow rounded bg-white h-100 reach-box">
+                    <h5 class="mb-3">For any queries, feel free to reach us:</h5>
+                    <p><i class="fa-solid fa-envelope text-danger me-2"></i><strong>Email:</strong> jiyagupta0164@gmail.com</p>
+                    <p><i class="fa-solid fa-phone text-danger me-2"></i><strong>Phone:</strong> +91-9478229351</p>
+                    <p><i class="fa-solid fa-location-dot text-danger me-2"></i><strong>Address:</strong> Shaheed Bhagat Singh Stadium, Bathinda, Punjab</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="shadow rounded overflow-hidden">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d95757.1403367475!2d74.86601111272714!3d30.20692447784898!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391732bd1790078d%3A0x16ee9f3dcac3eb47!2sShaheed%20Bhagat%20Singh%20Stadium%2C%20District%20Sports%20Office%20Bathinda!5e0!3m2!1sen!2sin!4v1752996113890!5m2!1sen!2sin"
+                        width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; <!--2025 Tournament Portal.--> Designed & Developed by Jayantika Gupta Under The Guidance Of Rajesh K.
+            Bansal.</p>
+        <p>
+            <a href="https://www.linkedin.com/in/jayantika-gupta-839489298?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app">LinkedIn</a> |
+            <a href="#">Twitter</a> |
+            <a href="#">Insta</a>
+        </p>
+    </footer>
+
+
+    <!--  
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+        Signup
+    </button>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticLogin">
+        Login
+    </button>   -->
+
+    <!-- <a href="/OrgDash.html" target="_blank" id="txtdeco" style="text-decoration: none;">
+        <button type="button" class="btn btn-primary">
+            Organizer Dashboard
+        </button></a>
+
+    <a href="/dash_player.html" target="_blank" id="txtdeco" style="text-decoration: none;">
+        <button type="button" class="btn btn-primary">
+            Player Dashboard
+        </button></a> 
+
+    <a href="/dash_Admin.html" target="_blank" id="txtdeco" style="text-decoration: none;">
+        <button type="button" class="btn btn-primary">
+            Admin Dashboard
+        </button></a>   -->
+
+    <!-----button modals-->
+    <!-- Modal -->
+    <!--SIGNUP MODAL-->
+    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel"> Signup</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="signupForm">
+
+
+                        <div class="mb-3">
+                            <label for="txtEmail" class="form-label">Email ID</label>
+                            <input type="email" class="form-control " id="txtEmail" name="txtEmail" required>
+                            <div id="errMsgE"></div>
+
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label for="txtPwd" class="form-label">Password</label>
+                            <input type="password" class="form-control " id="txtPwd" name="txtPwd" required>
+                            <i class="fa-solid fa-eye" id="eye"
+                                style="cursor:pointer; float:right; margin-top:-30px; margin-right:10px;"></i>
+                            <div id="lblPwd"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="comboUser" class="form-label">User Type</label>
+                            <select class="form-select border-danger" id="comboUser" name="comboUser" required>
+                                <option value="">-- Select --</option>
+                                <option value="Player">Player</option>
+                                <option value="Organizer">Organizer</option>
+                            </select>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="button" class="btn btn-danger" id="btnModalSignup">Signup</button>
+
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary">Understood</button>
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>
+    <!---signup modal endss-->
+    <!--login modal-->
+    <div class="modal fade" id="staticLogin" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel"> Login</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+
+                        <div class="mb-3">
+                            <label for="txtEmail2" class="form-label">Email ID</label>
+                            <input type="email" class="form-control border-danger" id="txtEmail2" name="txtEmail2"
+                                required>
+                            <div id="errMsgE2"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="txtPwd2" class="form-label">Password</label>
+                            <input type="password" class="form-control border-danger" id="txtPwd2" name="txtPwd2"
+                                required>
+                            <i class="fa-solid fa-eye" id="eye2"
+                                style="cursor:pointer; float:right; margin-top:-30px; margin-right:10px;"></i>
+                            <div id="lblPwd2"></div>
+                        </div>
+                        New to MatchUpNow? <a href="#" data-bs-toggle="modal" data-bs-target="#staticBackdrop" data-bs-dismiss="modal">Signup</a>
+                        <div class="text-center">
+                            <!-- <button type="button" >Login</button> -->
+                            <input type="button" class="btn btn-danger " id="btnL" value="send">
+
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary">Understood</button>
+            </div>
+        </div>
+    </div>
+    </div>
+
+
+</body>
+
+</html>

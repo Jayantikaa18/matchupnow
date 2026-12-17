@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publish Event</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+
+    .custom-card {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 30px;
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand {
+      font-weight: bold;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+  </style>
+</head>
+
+<script>
+  $(document).ready(function () {
+    $("#btnpublishevent").click(function () {
+      let obj = {
+        type: "get",
+        url: "/btnpublishevent",
+        data: {
+          txtemail4: $("#txtemail4").val(),
+          txtevent: $("#txtevent").val(),
+          txtdoe: $("#txtdoe").val(),
+          txttoe: $("#txttoe").val(),
+          txtaddress: $("#txtaddress").val(),
+          txtcity: $("#txtcity").val(),
+          txtsport: $("#txtsport").val(),
+          txtminage: $("#txtminage").val(),
+          txtmaxage: $("#txtmaxage").val(),
+          txtlastdate: $("#txtlastdate").val(),
+          txtfee: $("#txtfee").val(),
+          txtprize: $("#txtprize").val(),
+          txtcontact: $("#txtcontact").val(),
+          txtotherinfo: $("#txtotherinfo").val()
+        }
+      };
+
+      $.ajax(obj)
+        .then(function (resp) {
+          alert(resp);
+        })
+        .fail(function (err) {
+          alert("AJAX Error: " + JSON.stringify(err));
+        });
+    });
+  });
+
+  function showUser() {
+    let activeUser = localStorage.getItem("activeUser");
+    document.getElementById("txtemail4").value = activeUser;
+     document.getElementById("welcome").innerText = activeUser || "Guest";
+  }
+</script>
+
+<body onload="showUser();">
+ <!-- NAVBAR -->
+  
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="pics/logo2.jpg" alt="Logo" width="40" height="40" class="me-2" />
+        <span class="d-none d-md-inline text-white">MatchUpNow</span>
+         
+      </a>
+       <div class="text-white ms-auto me-4">
+                Welcome: <span id="welcome" class="fw-bold"></span>
+            </div>
+    
+    </div>
+  </nav>
+
+  <!-- 🔹 Form Card -->
+  <div class="container custom-card">
+    <h3 class="mb-4 text-center">Publish New Event</h3>
+    <form class="row g-3">
+      <div class="col-md-9">
+        <label for="txtemail4" class="form-label">Email</label>
+        <input type="email" class="form-control" id="txtemail4" name="txtemail4">
+      </div>
+
+      <div class="col-md-6">
+        <label for="txtevent" class="form-label">Event Details</label>
+        <input type="text" class="form-control" id="txtevent" name="txtevent">
+      </div>
+
+      <div class="col-md-3">
+        <label for="txtdoe" class="form-label">Date</label>
+        <input type="date" class="form-control" id="txtdoe" name="txtdoe">
+      </div>
+
+      <div class="col-md-3">
+        <label for="txttoe" class="form-label">Time</label>
+        <input type="time" class="form-control" id="txttoe" name="txttoe">
+      </div>
+
+      <div class="col-md-9">
+        <label for="txtaddress" class="form-label">Address</label>
+        <input type="text" class="form-control" id="txtaddress" name="txtaddress">
+      </div>
+
+      <div class="col-md-3">
+        <label for="txtcity" class="form-label">City</label>
+        <input type="text" class="form-control" id="txtcity" name="txtcity">
+      </div>
+
+      <div class="col-md-6">
+        <label for="txtsport" class="form-label">Sports Category</label>
+        <select id="txtsport" class="form-select" name="txtsport">
+          <option selected disabled>Choose...</option>
+          <option>Athletics</option>
+          <option>Badminton</option>
+          <option>Boxing</option>
+          <option>Cricket</option>
+          <option>Chess</option>
+          <option>Carrom</option>
+          <option>Cycling</option>
+          <option>Dodgeball</option>
+          <option>Football</option>
+          <option>Gymnastics</option>
+          <option>Hockey</option>
+          <option>Javelin throw</option>
+          <option>Kabaddi</option>
+          <option>Kho-Kho</option>
+          <option>Kushti</option>
+          <option>Marathon</option>
+          <option>Netball</option>
+          <option>Skipping</option>
+          <option>Swimming</option>
+          <option>Tug Of War</option>
+          <option>Tennis</option>
+          <option>Volleyball</option>
+          <option>Wrestling</option>
+        </select>
+      </div>
+
+      <div class="col-md-3">
+        <label for="txtminage" class="form-label">Minimum Age</label>
+        <input type="number" class="form-control" id="txtminage" name="txtminage">
+      </div>
+
+      <div class="col-md-3">
+        <label for="txtmaxage" class="form-label">Maximum Age</label>
+        <input type="number" class="form-control" id="txtmaxage" name="txtmaxage">
+      </div>
+
+      <div class="col-md-4">
+        <label for="txtlastdate" class="form-label">Last Date of Registration</label>
+        <input type="date" class="form-control" id="txtlastdate" name="txtlastdate">
+      </div>
+
+      <div class="col-md-4">
+        <label for="txtfee" class="form-label">Fee</label>
+        <input type="number" class="form-control" id="txtfee" name="txtfee">
+      </div>
+
+      <div class="col-md-4">
+        <label for="txtprize" class="form-label">Prize Money</label>
+        <input type="number" class="form-control" id="txtprize" name="txtprize">
+      </div>
+
+      <div class="col-md-6">
+        <label for="txtcontact" class="form-label">Contact </label>
+        <input type="text" class="form-control" id="txtcontact" name="txtcontact">
+      </div>
+
+      <div class="col-md-12">
+        <label for="txtotherinfo" class="form-label">Other Info</label>
+        <textarea class="form-control" id="txtotherinfo" name="txtotherinfo" rows="4"
+          placeholder="Enter additional information..."></textarea>
+      </div>
+
+      <div class="col-12 text-center mt-4">
+        <button type="button" class="btn btn-success btn-lg" id="btnpublishevent">Publish Event</button>
+      </div>
+    </form>
+  </div>
+
+</body>
+
+</html>

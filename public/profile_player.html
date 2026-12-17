@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            background: #f7f9fc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background-color: #0d6efd;
+        }
+
+        .navbar-brand, .navbar-nav .nav-link {
+            color: #fff;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #d4d4d4;
+        }
+
+        .button-box {
+            max-width: 1000px;
+            margin: 80px auto;
+            padding: 40px;
+            border-radius: 15px;
+            background-color: #ffffff;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        img.preview-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+    </style>
+    <script>
+        function showAPrev(fileARef, AprevRef) {
+            const [file] = fileARef.files;
+            if (file) {
+                AprevRef.src = URL.createObjectURL(file);
+            }
+        }
+
+        function showPPrev(filePRef, PprevRef) {
+            const [file] = filePRef.files;
+            if (file) {
+                PprevRef.src = URL.createObjectURL(file);
+            }
+        }
+
+        $(document).ready(function () {
+            $("#Searchbtn").click(function () {
+                let obj = {
+                    type: "get",
+                    url: "/GetData",
+                    data: { txtEmail1: $("#inputEmail1").val() }
+                };
+
+                $.ajax(obj).then(function (response) {
+                    const user = response[0];
+                    $("#adprev").prop("src", user.acardpicurl);
+                    $("#pprev").prop("src", user.profilepicurl);
+                    $("#inputName").val(user.rname);
+                    $("#inputBirth").val(user.DOB);
+                    $("#inputGender").val(user.gender);
+                    $("#inputAdr").val(user.address);
+                    $("#inputNum").val(user.contact);
+                    $("#inputGame").val(user.game);
+                    $("#inputinfo").val(user.otherinfo);
+                    $("#hdnAcard").val(user.acardpicurl);
+                    $("#hdnProfile").val(user.profilepicurl);
+                }).fail(function (err) {
+                    alert("Error fetching data: " + err.message);
+                });
+            });
+        });
+
+        function showUser() {
+            const activeUser = localStorage.getItem("activeUser");
+            document.getElementById("inputEmail1").value = activeUser;
+            
+            document.getElementById("welcome").innerText = activeUser || "Guest";
+        }
+    </script>
+</head>
+
+<body onload="showUser();">
+
+    <nav class="navbar bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand ">
+                <img src="pics/logo2.jpg" alt="Logo" width="80" height="35"
+                    class="rounded d-inline-block align-text-top">
+            </a>
+            <div class="text-white ms-auto me-4">
+                Welcome: <span id="welcome" class="fw-bold"></span>
+            </div>
+
+        </div>
+    </nav>
+
+    
+
+    <!-- Form Box -->
+    <div class="button-box">
+        <form class="row g-3" method="post" enctype="multipart/form-data" action="/Player-user">
+            <div class="col-md-9">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" id="inputEmail1" name="inputEmail1" readonly>
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="button" class="btn btn-primary w-100" id="Searchbtn">Get Data</button>
+                <input type="hidden" id="hdnAcard" name="hdnAcard">
+                <input type="hidden" id="hdnProfile" name="hdnProfile">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Upload Front Of Aadhaar Card</label>
+                <input type="file" class="form-control" id="acardPic" name="acardPic" onchange="showAPrev(acardPic,adprev)"  required>
+                <img src="" class="preview-img" id="adprev">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Profile Picture</label>
+                <input type="file" class="form-control" id="pprofilePic" name="pprofilePic" onchange="showPPrev(pprofilePic,pprev)" required>
+                <img src="" class="preview-img" id="pprev">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control" id="inputName" name="inputName"  readonly placeholder="Aadhaar Card Would Read It">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">DOB</label>
+                <input type="date" class="form-control" id="inputBirth" name="inputBirth" readonly placeholder="Aadhaar Card Would Read It">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Gender</label>
+                
+                <input type="text" class="form-control" id="inputGender" name="inputGender" readonly placeholder="Aadhaar Card Would Read It">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Address</label>
+                <input type="text" class="form-control" id="inputAdr" name="inputAdr" required minlength="5">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Contact Number</label>
+                <input type="tel" class="form-control" id="inputNum" name="inputNum" required pattern="[0-9]{10}" title="Enter a 10-digit mobile number">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Games You Play</label>
+                <input type="text" class="form-control" id="inputGame" name="inputGame" >
+            </div>
+
+            <div class="col-md-12">
+    <label for="txtotherinfo" class="form-label">Other Info</label>
+    <textarea class="form-control" id="txtotherinfo" name="txtotherinfo" rows="4" placeholder="Enter additional information..."></textarea>
+</div>
+
+            <div class="d-flex gap-2 justify-content-end mt-3">
+                <button type="submit" class="btn btn-success" formaction="/Player-user">Upload Data</button>
+                <button type="submit" class="btn btn-warning" formaction="/ModifyData">Modify Data</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
